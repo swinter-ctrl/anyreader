@@ -8,6 +8,8 @@ await mkdir(out, { recursive: true })
 
 const INK = '#14191c', YELLOW = '#ffcf33', PAPER = '#fffdf5', RED = '#e4502e', BLUE = '#2f6f9f'
 const text = (x, y, s, size = 40, o = '') => `<text x="${x}" y="${y}" font-size="${size}" font-family="'Comic Neue','Comic Sans MS','Segoe Print',sans-serif" font-weight="700" ${o.includes('fill=') ? '' : `fill="${INK}" `}${o}>${s}</text>`
+// Which font is used depends on the device, so cover lines get a set width that always fits the page.
+const FULL = 'textLength="860" lengthAdjust="spacingAndGlyphs"'
 const balloon = (x, y, w, lines) => {
   const ht = lines.length * 46 + 44
   return `<rect x="${x}" y="${y}" width="${w}" height="${ht}" rx="34" fill="#fff" stroke="${INK}" stroke-width="6"/>` +
@@ -24,7 +26,7 @@ const page = (inner, w = 1000, ht = 1500) => `<svg xmlns="http://www.w3.org/2000
 const dots = (id, c) => `<defs><pattern id="${id}" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="6" fill="${c}"/></pattern></defs>`
 
 const pages = [
-  page(`${dots('d', '#f2b705')}<rect width="1000" height="1500" fill="${YELLOW}"/><rect y="640" width="1000" height="860" fill="url(#d)"/>${text(70, 230, 'THE FILE', 170)}${text(70, 390, 'THAT WOULD', 130)}${text(70, 550, 'NOT OPEN', 170)}${folder(290, 760, 2.1, 'wow')}${text(70, 1430, 'A very short comic', 44)}`),
+  page(`${dots('d', '#f2b705')}<rect width="1000" height="1500" fill="${YELLOW}"/><rect y="640" width="1000" height="860" fill="url(#d)"/>${text(70, 230, 'THE FILE', 170, FULL)}${text(70, 390, 'THAT WOULD', 120, FULL)}${text(70, 550, 'NOT OPEN', 154, FULL)}${folder(290, 760, 2.1, 'wow')}${text(70, 1430, 'A very short comic', 44)}`),
   page(panel(40, 40, 920, 680, '#cfe3ee', balloon(60, 60, 560, ['I am a .cbr file.', 'Nobody opens me.']) + folder(600, 330, 1.4, 'sad')) +
     panel(40, 760, 440, 700, '#f6d9cf', text(40, 110, 'Photo app?', 46) + text(40, 440, 'NO.', 190, `fill="${RED}"`)) + panel(520, 760, 440, 700, '#d9e8d2', text(40, 110, 'PDF app?', 46) + text(40, 440, 'NO.', 190))),
   page(panel(40, 40, 920, 900, '#fff', `<g stroke="${INK}" stroke-width="6">${Array.from({ length: 24 }, (_, i) => `<path d="M460 450L${460 + 900 * Math.cos(i * Math.PI / 12)} ${450 + 900 * Math.sin(i * Math.PI / 12)}"/>`).join('')}</g><circle cx="460" cy="450" r="300" fill="${YELLOW}" stroke="${INK}" stroke-width="8"/>${text(460, 440, 'DROP!', 150, 'text-anchor="middle"')}${text(460, 520, 'onto the page', 50, 'text-anchor="middle"')}`) +
