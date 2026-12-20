@@ -32,6 +32,22 @@ const csp = (): Plugin => ({
   ],
 })
 
+/**
+ * woff2-encoder builds its one call wrapper from a string, which the policy above forbids.
+ * This puts an ordinary function in its place. Remove it when the library stops using eval.
+ */
+const noEval = (): Plugin => ({
+  name: 'anyreader-no-eval',
+  apply: 'build',
+  transform(code, id) {
+    if (!/woff2-encoder[\\/]dist[\\/]index\.js/.test(id)) return
+    const call = /\(function\(A,g\)\{if\(!\(A instanceof Function\)\).{0,400}?\}\)\(Function,h\)\.apply\(null,F\)/
+    if (!call.test(code)) throw new Error('woff2-encoder changed. Check noEval in vite.config.ts.')
+    // g: argument types, B: caller, I: function, AD: clean-up, i: whether it returns a value
+    return { code: code.replace(call, () => '(function(...a){const d=[],r=B(I,...a.map((x,n)=>g[n+2].toWireType(d,x)));AD(d);if(i)return g[0].fromWireType(r)})'), map: null }
+  },
+})
+
 async function walk(dir: string): Promise<string[]> {
   const out: string[] = []
   for (const e of await readdir(dir, { withFileTypes: true })) {
@@ -80,7 +96,7 @@ const serviceWorker = (): Plugin => {
 
 export default defineConfig({
   base: './',
-  plugins: [csp(), serviceWorker()],
+  plugins: [csp(), noEval(), serviceWorker()],
   worker: { format: 'es' },
   build: { target: 'es2023', chunkSizeWarningLimit: 4000 },
   optimizeDeps: { exclude: ['node-unrar-js', '@jsquash/jxl', 'foliate-js', 'libarchive.js'] },

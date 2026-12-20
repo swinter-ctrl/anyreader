@@ -1,55 +1,13 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { readText } from '../../core/text'
 import { ReaderError, type Mount } from '../../core/types'
 import { h } from '../../ui/dom'
-
-const material = () => new THREE.MeshStandardMaterial({ color: 0xb9c2c7, roughness: 0.65, metalness: 0.05, side: THREE.DoubleSide })
-
-async function parse(file: File, ext: string): Promise<THREE.Object3D> {
-  const buffer = () => file.arrayBuffer()
-  const solid = (g: THREE.BufferGeometry) => {
-    // Many programs write STL normals as zeros, which would render black
-    if (!g.attributes.normal || ext === 'stl') g.computeVertexNormals()
-    const m = material()
-    if (g.attributes.color) { m.vertexColors = true; m.color.set(0xffffff) }
-    return g.index || ext === 'stl' ? new THREE.Mesh(g, m) : new THREE.Points(g, new THREE.PointsMaterial({ size: 2, sizeAttenuation: false, vertexColors: m.vertexColors, color: m.color }))
-  }
-  switch (ext) {
-    case 'stl': return solid(new (await import('three/addons/loaders/STLLoader.js')).STLLoader().parse(await buffer()))
-    case 'ply': return solid(new (await import('three/addons/loaders/PLYLoader.js')).PLYLoader().parse(await buffer()))
-    case 'obj': {
-      const o = new (await import('three/addons/loaders/OBJLoader.js')).OBJLoader().parse(await readText(file))
-      o.traverse((c) => { if (c instanceof THREE.Mesh) c.material = material() })
-      return o
-    }
-    case 'gltf':
-    case 'glb':
-      try {
-        return (await new (await import('three/addons/loaders/GLTFLoader.js')).GLTFLoader().parseAsync(await buffer(), '')).scene
-      } catch (e) {
-        if (/Failed to load|buffer/i.test(String(e))) throw new ReaderError('This model keeps its data in separate files.', 'Export it as a single .glb file, then open that.')
-        throw e
-      }
-    case '3mf': return new (await import('three/addons/loaders/3MFLoader.js')).ThreeMFLoader().parse(await buffer())
-    case 'fbx': return new (await import('three/addons/loaders/FBXLoader.js')).FBXLoader().parse(await buffer(), '')
-    case 'dae': return new (await import('three/addons/loaders/ColladaLoader.js')).ColladaLoader().parse(await readText(file), '')!.scene
-    case '3ds': return new (await import('three/addons/loaders/TDSLoader.js')).TDSLoader().parse(await buffer(), '')
-    case 'wrl': return new (await import('three/addons/loaders/VRMLLoader.js')).VRMLLoader().parse(await readText(file), '')
-    case 'usdz': return new (await import('three/addons/loaders/USDLoader.js')).USDLoader().parse(await buffer())
-    case 'vox': {
-      const { VOXLoader } = await import('three/addons/loaders/VOXLoader.js')
-      return (new VOXLoader().parse(await buffer()) as unknown as { scene: THREE.Object3D }).scene
-    }
-  }
-  throw new Error(`no loader for .${ext}`)
-}
+import { parse, Z_UP } from './parse'
 
 export const mount: Mount = async (ctx) => {
   const model = await parse(ctx.file, ctx.ext)
   if (ctx.signal.aborted) return
-  // Printing formats point Z up; three.js points Y up
-  if (['stl', '3mf', 'ply'].includes(ctx.ext)) model.rotation.x = -Math.PI / 2
+  if (Z_UP.includes(ctx.ext)) model.rotation.x = -Math.PI / 2
   model.updateMatrixWorld(true)
   const bounds = new THREE.Box3().setFromObject(model)
   if (bounds.isEmpty()) throw new ReaderError('This 3D file has no shapes in it.')
@@ -92,7 +50,7 @@ export const mount: Mount = async (ctx) => {
     for (const x of Array.isArray(m) ? m : m ? [m] : []) materials.add(x)
   })
   const n = (x: number) => Number(x.toPrecision(4)).toLocaleString()
-  const printed = ['stl', '3mf', 'ply'].includes(ctx.ext)
+  const printed = Z_UP.includes(ctx.ext)
   ctx.toolbar.text(`${n(size.x)} × ${n(printed ? size.z : size.y)} × ${n(printed ? size.y : size.z)}, ${Math.round(triangles).toLocaleString()} triangles`)
   const b = ctx.toolbar.button('box', 'Wireframe (W)', toggleWire)
   ctx.toolbar.button('fullscreen', 'Reset view (0)', home)

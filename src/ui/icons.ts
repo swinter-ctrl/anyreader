@@ -42,11 +42,14 @@ import single from 'lucide-static/icons/square.svg?raw'
 import actual from 'lucide-static/icons/expand.svg?raw'
 import bookmark from 'lucide-static/icons/book-marked.svg?raw'
 import notebook from 'lucide-static/icons/notebook.svg?raw'
+import up from 'lucide-static/icons/arrow-up.svg?raw'
+import down from 'lucide-static/icons/arrow-down.svg?raw'
+import convert from 'lucide-static/icons/refresh-cw.svg?raw'
 
 const icons = {
   book, page, image, table, archive, film, box, code, hex, font, mail, db, slides, spread, scroll, theme,
   fullscreen, prev, next, rotate, download, zoomIn, zoomOut, sidebar, close, folder, open, search, rtl,
-  fitWidth, fitHeight, lock, flip, wrap, eye, file, back, warn, info, single, actual, bookmark, notebook,
+  fitWidth, fitHeight, lock, flip, wrap, eye, file, back, warn, info, single, actual, bookmark, notebook, up, down, convert,
 }
 export type IconName = keyof typeof icons
 

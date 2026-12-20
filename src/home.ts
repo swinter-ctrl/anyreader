@@ -1,4 +1,5 @@
-import { openFile, openFiles } from './app'
+import { openConverter, openFile, openFiles } from './app'
+import { converters } from './convert/registry'
 import { viewers } from './core/registry'
 import { load, save } from './core/store'
 import { GROUPS } from './core/types'
@@ -39,11 +40,14 @@ export function createHome(): HTMLElement {
       h('p', null, 'Drop it here, paste it, or pick it. It is read inside this tab and never uploaded.'),
       h('div.drop-actions', null,
         h('button.primary', { type: 'button', onclick: () => picker.click() }, 'Choose files'),
-        h('button', { type: 'button', onclick: () => folder.click() }, 'Choose a folder')),
+        h('button', { type: 'button', onclick: () => folder.click() }, 'Choose a folder'),
+        h('button', { type: 'button', onclick: () => void openConverter() }, 'Convert or resize')),
       h('p.samples', null, 'No file at hand? Try ', SAMPLES.flatMap(([file, label], i) => [
         i ? ', ' : '', h('button.link', { type: 'button', onclick: () => void sample(file) }, label),
       ]), '.'),
       picker, folder),
+    h('section.tools-list', null, h('h2', null, 'Convert and resize'),
+      ...[...converters].sort((a, b) => Number(!!a.fallback) - Number(!!b.fallback) || a.name.localeCompare(b.name)).map((c) => h('div.format-group', null, h('h3', null, c.name), h('p', null, c.description)))),
     formatList(count),
     h('footer.home-foot', null, 'Free and open source under the MIT licence. Works offline after the first visit.'))
 }

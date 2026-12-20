@@ -42,11 +42,33 @@ There is no list to edit. The app finds every `manifest.ts` by itself, and the f
 
 If the format has a signature in its first bytes, add it to `sniff` in [`src/core/detect.ts`](src/core/detect.ts) with a test, so files with a wrong name still open.
 
-## Rules for viewers
+## Add a converter
+
+```sh
+npm run new-converter -- midi mid,midi wav "MIDI"
+```
+
+This creates `src/converters/midi/`, again with two files and no list to edit:
+
+- `manifest.ts` says which types go in, which come out, and which options to show. The app draws the form from `options`.
+- `convert.ts` exports `run(job)` and returns the new files.
+
+| Field of `job` | Use |
+| --- | --- |
+| `files`, `exts` | The files and their detected types. One file per run, unless the user joins them |
+| `to`, `values` | The chosen output type and option values |
+| `progress(n)` | 0 to 1 |
+| `warn(text)` | Say what was lost or could not be met |
+| `signal` | Check it in loops, so Cancel works |
+| `askPassword(name, wrong)` | Show the password prompt |
+
+Name results with `result()` from `src/convert/files.ts`. [`src/converters/subtitle`](src/converters/subtitle) is a good small example. When two converters offer the same output for a type, the one with the higher `priority` wins.
+
+## Rules for viewers and converters
 
 1. **Nothing leaves the browser.** No analytics, no CDN, no remote decoding. Bundle what you need.
 2. **Treat every file as hostile.** Never put file content into `innerHTML` without `DOMPurify`. Show HTML with `lockedFrame` from `src/core/html.ts`. Test against `npm run build && npm run preview`, because the security policy is only active there.
-3. **Load libraries on demand.** Import them in `viewer.ts`, never in `manifest.ts`.
+3. **Load libraries on demand.** Import them in `viewer.ts` or `convert.ts`, never in `manifest.ts`.
 4. **Explain failures.** Throw `ReaderError(message, hint)` with words a non-programmer understands. Other errors show a general message and the option to open the file another way.
 5. **Clean up.** Closing the view must stop everything the viewer started.
 6. **Check the licence** of a new dependency and add it to `THIRD_PARTY_NOTICES.md`.

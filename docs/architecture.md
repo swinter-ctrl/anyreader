@@ -17,6 +17,11 @@ src/
     images/      decoders for formats that browsers lack
   ui/            toolbar, dialogs, virtual table, icons
   viewers/<id>/  one folder per viewer
+  convert/       the convert screen and what converters share
+    types.ts     ConverterManifest, Option, Job
+    registry.ts  finds src/converters/*/manifest.ts
+    view.ts      file list, options form, progress, results
+  converters/<id>/  one folder per converter
 ```
 
 ## From file to view
@@ -39,13 +44,34 @@ src/
 
 For a locked archive, the password is tested on the smallest locked file before the view opens.
 
+## Converting
+
+1. `view.ts` detects the type of each added file and groups files that belong to the same converter.
+2. `routesFor(ext)` collects every output that any converter offers for the type. Each output keeps the converter with the highest priority.
+3. The form is drawn from the `options` of the converters in use.
+4. On Convert, the converter's code loads and `run(job)` runs once per file, or once for all files when they are joined. An error stops one file, not the others.
+
+How the heavy parts work:
+
+| Output | Made by |
+| --- | --- |
+| JPG, PNG | The browser's canvas |
+| WebP, AVIF, JPEG XL | WebAssembly encoders from jSquash |
+| Video and sound | mediabunny with the browser's WebCodecs. MP3 and FLAC encoders are bundled |
+| PDF from pictures, changed PDF | pdf-lib. Text and drawings are not touched |
+| PDF from documents and slides | A sandboxed frame and the browser's print dialog, which handles every script and font |
+| Word | `docx`, from the same cleaned HTML that the other document outputs use |
+| 7z | 7-Zip compiled to WebAssembly, in a worker |
+
+A size limit in KB or MB is reached by trying: first lower quality, then fewer pixels. If it cannot be met, the smallest try is kept and the user is told.
+
 ## Security
 
 Opened files are untrusted. There are three layers:
 
-1. `DOMPurify` cleans HTML made from Markdown, RTF and ODT.
+1. `DOMPurify` cleans HTML made from Markdown, RTF and ODT, and every document before it is converted or printed.
 2. Web pages and emails are shown in a sandboxed iframe that cannot run scripts.
-3. The build adds a content security policy that forbids connections to other origins and inline scripts. It is defined in `vite.config.ts` and is not active in `npm run dev`.
+3. The build adds a content security policy that forbids connections to other origins and inline scripts. It is defined in `vite.config.ts` and is not active in `npm run dev`. One library needs `eval`, so the build swaps that call for a plain function (`noEval` in the same file).
 
 ## Offline
 

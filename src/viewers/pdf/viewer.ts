@@ -1,12 +1,10 @@
-import * as pdfjs from 'pdfjs-dist'
-import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import 'pdfjs-dist/web/pdf_viewer.css'
+import { openPdf, pdfjs } from '../../core/pdf'
 import { loadPosition, savePosition } from '../../core/store'
-import { ReaderError, type Mount } from '../../core/types'
+import type { Mount } from '../../core/types'
 import { h } from '../../ui/dom'
 import './pdf.css'
 
-pdfjs.GlobalWorkerOptions.workerSrc = workerUrl
 // pdf_viewer.mjs expects the library here
 Object.assign(globalThis, { pdfjsLib: pdfjs })
 
@@ -14,22 +12,7 @@ interface OutlineNode { title: string; dest: string | unknown[] | null; items: O
 
 export const mount: Mount = async (ctx) => {
   const { EventBus, PDFFindController, PDFLinkService, PDFViewer } = await import('pdfjs-dist/web/pdf_viewer.mjs')
-  const assets = new URL('vendor/pdfjs/', document.baseURI).href
-  const task = pdfjs.getDocument({
-    data: await ctx.file.arrayBuffer(),
-    cMapUrl: `${assets}cmaps/`, cMapPacked: true, standardFontDataUrl: `${assets}standard_fonts/`, wasmUrl: `${assets}wasm/`, iccUrl: `${assets}iccs/`,
-  })
-  ctx.onClose(() => void task.destroy())
-  let cancelled = false
-  task.onPassword = async (give: (p: string | Error) => void, reason: number) => {
-    const p = await ctx.askPassword(reason === pdfjs.PasswordResponses.INCORRECT_PASSWORD)
-    cancelled = p === null
-    give(p ?? new Error('cancelled'))
-  }
-  const doc = await task.promise.catch((e) => {
-    if (cancelled) throw new ReaderError('This PDF is locked.', 'Open it again when you have the password.')
-    throw e
-  })
+  const { doc } = await openPdf(ctx.file, ctx.askPassword, ctx.onClose)
 
   const pages = h('div.pdfViewer')
   const container = h<HTMLDivElement>('div.pdf-scroll', { tabindex: 0 }, pages)

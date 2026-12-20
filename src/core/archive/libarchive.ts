@@ -48,14 +48,13 @@ export async function openLibarchive(file: File, password?: string, format = 'Ar
     return {
       format,
       entries: files.map((f) => ({
-        path: clean(f.path + f.file.name), size: f.file.size, encrypted,
-        modified: f.file.lastModified ? new Date(f.file.lastModified / 1e6) : undefined,
+        path: clean(f.path + f.file.name), size: f.file.size, encrypted, // its file date is only a fraction of a second, so leave it out
       })),
       async read(entry) {
         if (total > LIMIT) throw new ReaderError('This archive is too big to unpack in the browser.', `It holds ${formatBytes(total)}. The limit for this format is ${formatBytes(LIMIT)}.`)
         const f = (await readAll()).get(entry.path)
         if (!f) throw new Error(`${baseName(entry.path)} could not be extracted.`)
-        return new File([f], baseName(entry.path), { lastModified: entry.modified?.getTime() || undefined })
+        return new File([f], baseName(entry.path))
       },
       close: () => worker.terminate(),
     }
