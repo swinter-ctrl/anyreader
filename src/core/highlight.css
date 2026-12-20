@@ -1,0 +1,10 @@
+:root { --hl-key: #8a1c7c; --hl-str: #176b35; --hl-num: #9a4a00; --hl-fn: #0b5394; --hl-com: #667178; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --hl-key: #e7a0dc; --hl-str: #94d3a2; --hl-num: #f2b77c; --hl-fn: #8fc4f5; --hl-com: #8b979e; } }
+:root[data-theme='dark'] { --hl-key: #e7a0dc; --hl-str: #94d3a2; --hl-num: #f2b77c; --hl-fn: #8fc4f5; --hl-com: #8b979e; }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-type, .hljs-doctag, .hljs-section { color: var(--hl-key); }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-symbol, .hljs-link { color: var(--hl-str); }
+.hljs-number, .hljs-variable, .hljs-template-variable, .hljs-selector-class, .hljs-selector-id, .hljs-deletion { color: var(--hl-num); }
+.hljs-title, .hljs-name, .hljs-attr, .hljs-attribute, .hljs-built_in, .hljs-property { color: var(--hl-fn); }
+.hljs-comment, .hljs-quote, .hljs-meta { color: var(--hl-com); }
+.hljs-section, .hljs-strong { font-weight: 700; }
+.hljs-emphasis { font-style: italic; }

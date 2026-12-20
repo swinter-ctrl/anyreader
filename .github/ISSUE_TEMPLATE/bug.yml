@@ -1,0 +1,23 @@
+name: A file does not open correctly
+description: Something is broken or looks wrong
+labels: [bug]
+body:
+  - type: input
+    id: type
+    attributes: { label: File type, placeholder: .cbr }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the error message if there was one. A screenshot helps.
+    validations: { required: true }
+  - type: input
+    id: browser
+    attributes: { label: Browser and system, placeholder: Firefox on Windows 11 }
+    validations: { required: true }
+  - type: textarea
+    id: sample
+    attributes:
+      label: A file that shows the problem
+      description: Only attach files you may share. No copyrighted comics or books, and nothing private. Issues are public.

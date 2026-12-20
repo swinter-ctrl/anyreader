@@ -1,0 +1,3 @@
+.docx-pages { color: #000; color-scheme: light; }
+.docx-pages .docx-wrapper { background: none; padding: 20px 12px; }
+.docx-pages .docx-wrapper > section.docx { box-shadow: none; border-radius: 2px; margin-bottom: 16px; }

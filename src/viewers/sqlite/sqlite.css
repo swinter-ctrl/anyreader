@@ -1,0 +1,12 @@
+.db { display: flex; height: 100%; }
+.db-tables { width: 210px; flex: none; overflow: auto; padding: 8px; background: var(--panel); border-right: 1px solid var(--line); }
+.db-tables button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 6px 8px; font: 13px/1.4 var(--mono); overflow-wrap: anywhere; }
+.db-tables button:hover { background: var(--hover); }
+.db-tables button[aria-current] { background: var(--mark); color: var(--on-mark); }
+.db-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.db-query { display: flex; gap: 8px; padding: 8px; border-bottom: 1px solid var(--line); align-items: flex-start; }
+.db-query textarea { flex: 1; resize: vertical; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); font: 13px/1.5 var(--mono); }
+.db-out { flex: 1; min-height: 0; }
+.db-note { padding: 20px; }
+.db-note.bad { color: var(--bad); }
+@media (max-width: 720px) { .db { flex-direction: column; } .db-tables { width: auto; max-height: 30%; border-right: 0; border-bottom: 1px solid var(--line); } }

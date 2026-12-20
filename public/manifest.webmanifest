@@ -1,0 +1,55 @@
+{
+  "name": "AnyReader",
+  "short_name": "AnyReader",
+  "description": "Open any file in your browser. Nothing is uploaded.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef0f1",
+  "theme_color": "#ffcf33",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "launch_handler": { "client_mode": "navigate-new" },
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/vnd.comicbook-rar": [".cbr"],
+        "application/vnd.comicbook+zip": [".cbz"],
+        "application/x-cb7": [".cb7"],
+        "application/x-cbt": [".cbt"],
+        "application/epub+zip": [".epub"],
+        "application/x-mobipocket-ebook": [".mobi", ".azw3"],
+        "application/pdf": [".pdf"],
+        "application/zip": [".zip"],
+        "application/vnd.rar": [".rar"],
+        "application/x-7z-compressed": [".7z"],
+        "application/x-tar": [".tar"],
+        "application/gzip": [".gz", ".tgz"],
+        "image/heic": [".heic", ".heif"],
+        "image/jxl": [".jxl"],
+        "image/webp": [".webp"],
+        "image/avif": [".avif"],
+        "image/tiff": [".tif", ".tiff"],
+        "image/vnd.adobe.photoshop": [".psd"],
+        "text/csv": [".csv", ".tsv"],
+        "text/markdown": [".md"],
+        "application/json": [".json"],
+        "application/vnd.sqlite3": [".sqlite", ".db"],
+        "application/vnd.apache.parquet": [".parquet"],
+        "message/rfc822": [".eml"],
+        "model/stl": [".stl"],
+        "model/obj": [".obj"],
+        "model/gltf-binary": [".glb"],
+        "font/ttf": [".ttf"],
+        "font/otf": [".otf"],
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation": [".pptx"]
+      }
+    }
+  ]
+}

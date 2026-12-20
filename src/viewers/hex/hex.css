@@ -1,0 +1,3 @@
+.hex { height: 100%; overflow: auto; background: var(--page); outline: none; }
+.hex-body { position: relative; overflow: hidden; min-width: max-content; }
+.hex-text { margin: 0; padding: 0 16px; font: 13px/22px var(--mono); }

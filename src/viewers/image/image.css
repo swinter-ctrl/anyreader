@@ -1,0 +1,3 @@
+.img-stage { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; touch-action: none; cursor: grab; background: repeating-conic-gradient(var(--desk) 0 25%, var(--panel) 0 50%) 0 0 / 24px 24px; }
+.img-stage:active { cursor: grabbing; }
+.img-stage img { max-width: none; will-change: transform; }

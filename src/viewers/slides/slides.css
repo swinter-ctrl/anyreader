@@ -1,0 +1,19 @@
+.slides { display: flex; height: 100%; }
+.slides-stage { position: relative; flex: 1; min-width: 0; overflow: hidden; background: var(--stage); }
+.slides-stage .slide { position: absolute; left: 50%; top: 50%; }
+.slides-strip { width: 184px; flex: none; overflow-y: auto; padding: 8px; background: var(--panel); border-right: 1px solid var(--line); }
+.slides-strip button { display: block; width: 164px; padding: 8px 8px 4px; border: 0; background: none; font-size: 13px; }
+.slides-strip button[aria-current] { background: var(--mark); color: var(--on-mark); }
+.slides-mini { position: relative; overflow: hidden; width: 148px; background: #fff; }
+.slides-mini .slide { transform-origin: 0 0; }
+.slide { position: relative; overflow: hidden; background: #fff; color-scheme: light; font-family: Calibri, Carlito, sans-serif; text-align: left; flex: none; }
+.slide-group { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.slide-shape { position: absolute; }
+.slide-shape img { position: absolute; display: block; }
+.slide-text { position: absolute; inset: 0; display: flex; flex-direction: column; line-height: 1.2; overflow-wrap: break-word; }
+.slide-text p { white-space: pre-wrap; }
+.slide-table { border-collapse: collapse; table-layout: fixed; width: 100%; }
+.slide-table td { border: 1px solid rgb(0 0 0 / .2); vertical-align: top; padding: 0; }
+.slide-table .slide-text { position: static; }
+.slide-missing { display: grid; place-items: center; height: 100%; border: 1px dashed #888; color: #666; font-size: 16px; }
+@media (max-width: 720px) { .slides-strip { display: none; } }

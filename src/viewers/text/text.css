@@ -1,0 +1,9 @@
+.code { display: flex; min-height: 100%; width: max-content; min-width: 100%; background: var(--page); }
+.code pre { margin: 0; padding: 12px 16px; font: 13.5px/1.55 var(--mono); tab-size: 4; }
+.code code { font: inherit; }
+.code-text { flex: 1; outline: none; }
+.code-lines { position: sticky; left: 0; text-align: right; color: var(--dim); background: var(--panel); border-right: 1px solid var(--line); user-select: none; padding-inline: 12px 10px !important; }
+.code.wrap { width: auto; }
+.code.wrap .code-lines { display: none; }
+.code.wrap .code-text { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.code-more { position: sticky; left: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }

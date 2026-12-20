@@ -1,0 +1,4 @@
+.font { padding: 24px; background: var(--page); min-height: 100%; }
+.font-lines p { line-height: 1.25; margin-bottom: 14px; overflow-wrap: anywhere; }
+.font-chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); margin-top: 32px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.font-chars span { display: grid; place-items: center; height: 54px; font-size: 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }

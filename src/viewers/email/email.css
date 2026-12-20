@@ -1,0 +1,11 @@
+.mail { min-height: 100%; height: 100%; display: flex; flex-direction: column; background: var(--page); }
+.mail-head { padding: 20px 24px; border-bottom: 1px solid var(--line); flex: none; max-height: 45%; overflow: auto; }
+.mail-head h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.mail-head dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 12px 0 0; }
+.mail-head dt { color: var(--dim); }
+.mail-head dd { margin: 0; overflow-wrap: anywhere; }
+.mail-files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.mail-files button { display: flex; align-items: center; gap: 8px; font-weight: 450; overflow-wrap: anywhere; text-align: left; }
+.mail .locked-frame { flex: 1; min-height: 0; }
+.mail-text { flex: 1; overflow: auto; margin: 0; padding: 20px 24px; white-space: pre-wrap; overflow-wrap: anywhere; font: 15px/1.6 var(--sans); }
+.mail-note { flex: none; margin: 0; padding: 8px 24px; font-size: 14px; color: var(--dim); border-bottom: 1px solid var(--line); }

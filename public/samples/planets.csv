@@ -1,0 +1,9 @@
+Planet,Type,Diameter (km),Day (hours),Year (days),Moons,Mean temperature (°C)
+Mercury,Rocky,4879,4222.6,88.0,0,167
+Venus,Rocky,12104,2802.0,224.7,0,464
+Earth,Rocky,12756,24.0,365.2,1,15
+Mars,Rocky,6792,24.7,687.0,2,-65
+Jupiter,Gas giant,142984,9.9,4331,95,-110
+Saturn,Gas giant,120536,10.7,10747,146,-140
+Uranus,Ice giant,51118,17.2,30589,28,-195
+Neptune,Ice giant,49528,16.1,59800,16,-200

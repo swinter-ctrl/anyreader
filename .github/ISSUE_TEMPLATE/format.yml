@@ -1,0 +1,23 @@
+name: Support a new format
+description: Ask for a file type that does not open yet
+labels: [format]
+body:
+  - type: input
+    id: ext
+    attributes: { label: Extension, placeholder: .djvu }
+    validations: { required: true }
+  - type: textarea
+    id: about
+    attributes:
+      label: What is it, and which programs make it?
+    validations: { required: true }
+  - type: textarea
+    id: library
+    attributes:
+      label: Is there a JavaScript or WebAssembly library that reads it?
+      description: A link and its licence, if you know one.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options: [{ label: I would like to build this }]

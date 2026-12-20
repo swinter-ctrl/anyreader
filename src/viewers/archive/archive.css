@@ -1,0 +1,13 @@
+.arc { max-width: 900px; margin: 0 auto; padding: 20px 16px 48px; }
+.arc-path { padding: 0 8px 10px; color: var(--dim); overflow-wrap: anywhere; }
+.arc-path button:last-child { color: var(--ink); font-weight: 600; text-decoration: none; }
+.arc-status { padding: 0 8px 8px; }
+.arc-status:empty { display: none; }
+.arc-status.bad { color: var(--bad); }
+.arc-list > .dim { padding: 16px 8px; }
+.arc-row { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); }
+.arc-row:hover { background: var(--hover); }
+.arc-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 9px 8px; background: none !important; border: 0; text-align: left; font-weight: 450; }
+.arc-open span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arc-open .icon { color: var(--dim); }
+.arc-size { color: var(--dim); font-size: 13.5px; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 8px; }
